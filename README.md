@@ -69,7 +69,7 @@ Or open `notebooks/walkthrough.ipynb` in Google Colab (T4 recommended for Chrono
 
 > These numbers were produced by running the pipeline on live SPY data (levels ~700–740). Persistence outperforms a simple lag-based Ridge on this horizon — a common outcome on near-random-walk equity prices and a useful reminder that more complexity is not always better. Chronos-T5-Tiny and the LLMTime-style model can be enabled by installing the remaining dependencies (`chronos-forecasting`, full torch GPU optional); the code paths are ready. Re-run `python main.py` anytime for fresh results.
 
-![Forecast Comparison](assets/forecast_comparison.png)
+![Forecast Comparison](assets/forecast_comparison.svg)
 
 ---
 

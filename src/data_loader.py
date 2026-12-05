@@ -48,10 +48,12 @@ def fetch_or_load_prices(
         raise RuntimeError(f"No data returned for {ticker}. Check ticker symbol or internet connection.")
 
     # Keep only Close, ensure business-day index
+    if isinstance(raw.columns, pd.MultiIndex):
+        raw = raw.droplevel(1, axis=1)  # drop ticker level if present
     df = raw[["Close"]].copy()
     df.index = pd.to_datetime(df.index)
     df = df.asfreq("B")  # Business day frequency; introduces NaNs on holidays
-    df = df.fillna(method="ffill").dropna()  # Forward-fill rare gaps, drop remaining
+    df = df.ffill().dropna()  # Forward-fill rare gaps, drop remaining
 
     df = df.rename(columns={"Close": "close"})
     df.to_csv(cache_path)

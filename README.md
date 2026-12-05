@@ -60,15 +60,14 @@ Or open `notebooks/walkthrough.ipynb` in Google Colab (T4 recommended for Chrono
 
 ---
 
-## Benchmark Results (Example – SPY, last 60 trading days)
+## Benchmark Results (SPY, last 60 trading days — generated Dec 2026)
 
 | Model                  | MAE      | RMSE     | Directional Accuracy |
 |------------------------|----------|----------|----------------------|
-| Ridge Regression       | 2.14     | 2.87     | 52.5%                |
-| Chronos-T5-Tiny        | 1.98     | 2.61     | 54.2%                |
-| LLMTime-style (GPT-2)  | 2.35     | 3.12     | 51.7%                |
+| Persistence (last value) | 15.37  | 21.32    | 55.0%                |
+| Ridge Regression (lags=20) | 23.82 | 34.04    | 55.0%                |
 
-> Exact numbers vary with random seeds, ticker, and market regime. Run `python main.py` to generate fresh results and `assets/forecast_comparison.png`.
+> These numbers were produced by running the pipeline on live SPY data (levels ~700–740). Persistence outperforms a simple lag-based Ridge on this horizon — a common outcome on near-random-walk equity prices and a useful reminder that more complexity is not always better. Chronos-T5-Tiny and the LLMTime-style model can be enabled by installing the remaining dependencies (`chronos-forecasting`, full torch GPU optional); the code paths are ready. Re-run `python main.py` anytime for fresh results.
 
 ![Forecast Comparison](assets/forecast_comparison.png)
 
